@@ -1,0 +1,43 @@
+.b3-menu[data-name='JournalCalendar'] {width:min(344px,96vw)!important}
+[data-name='JournalCalendar'] .b3-menu__item:has(.jc-panel) {padding:0;height:auto;background:transparent;display:block;white-space:normal}
+.jc-panel {--jc-green:color-mix(in srgb,var(--jc-main) 74%,var(--b3-theme-on-background));--jc-blue:color-mix(in srgb,var(--jc-second) 80%,var(--b3-theme-on-background));width:100%;box-sizing:border-box;padding:12px 12px 10px;font:14px/1.5 var(--b3-font-family, sans-serif);color:var(--b3-theme-on-background);container-type:inline-size;text-align:left}
+.jc-panel button{cursor:pointer;color:inherit;font:inherit;background:none;border:0;border-radius:8px}
+.jc-panel button:hover{background:var(--b3-list-hover)}
+.jc-head{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.jc-head select{min-width:0;flex:1;font-size:13px;box-shadow:none;background-color:var(--b3-theme-surface);border-radius:8px;padding-block:4px}
+.jc-settings{display:grid;place-items:center;padding:7px}
+.jc-settings svg{width:16px;height:16px;fill:var(--b3-theme-on-surface)}
+.jc-panel .jc-notice{white-space:normal;font-size:12px;line-height:1.5;padding:7px 8px;width:100%;background:#ecaa3420;color:var(--b3-theme-on-background);margin-bottom:8px}
+.jc-setting-dialog {overflow:hidden!important}
+.jc-setting-dialog .b3-dialog__body{display:flex;flex-direction:column;min-height:0}
+.jc-setting-dialog .b3-dialog__action{flex-shrink:0}
+
+.jc-panel .jc-quick{display:grid;place-items:center;flex:none;width:29px;height:29px;color:var(--jc-green);background:var(--jc-wash)}
+.jc-panel .jc-quick:hover{background:var(--jc-soft)}
+.jc-quick svg{width:16px;height:16px}
+.jc-head{gap:4px}
+
+.jc-panel{--jc-wash:color-mix(in srgb,var(--jc-main) 11%,transparent);--jc-soft:color-mix(in srgb,var(--jc-second) 9%,transparent);max-height:100%;overflow:auto;scrollbar-width:thin}
+.b3-menu[data-name='JournalCalendar'] .jc-panel{max-height:80vh}
+
+.jc-panel.jc-short{padding-block:6px 2px}
+.jc-short .jc-head{margin-bottom:5px}
+.jc-short .calendar-nav{padding-block:3px}
+.jc-short .calendar-table{margin-block:2px}
+.jc-short .calendar-table th{line-height:22px}
+.jc-short .jc-events{margin:2px 0 6px}
+.jc-short .jc-summary{padding-top:4px}
+.jc-short .jc-progress{margin-top:4px}
+#commonMenu[data-name="JournalCalendar"]:has(.jc-panel.jc-touch){height:auto!important;max-height:85dvh!important;width:min(100vw,440px)!important}
+
+.jc-short .jc-events{padding:2px 6px}
+.jc-short .jc-events:not(.jc-open) .jc-event,.jc-short .jc-events:not(.jc-open) .event-actions,.jc-short .event-actions .jc-more{display:none}
+.jc-short .jc-events .event-compact{display:flex;align-items:center;gap:6px;padding:3px;width:100%;font-size:12px;text-align:left}
+.event-compact span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.event-compact b{color:var(--jc-green);white-space:nowrap}
+.event-compact small{margin-left:auto;white-space:nowrap;font-size:11px;color:var(--b3-theme-on-surface)}
+.jc-short .calendar-table.expanded .day-content,.jc-short .calendar-table.expanded .week-content{height:39px}
+.jc-short .calendar-table.expanded .day-number{line-height:16px;height:16px;font-size:12px}
+.jc-short .calendar-table.expanded .jc-flag{line-height:9px;font-size:8px}
+.jc-short .calendar-table.expanded .day-content:has(.jc-flag){padding-bottom:5px;gap:0;justify-content:flex-end}
+.jc-short .calendar-table.expanded .day-content:has(.jc-flag) .day-marker{bottom:0;height:4px;width:4px}

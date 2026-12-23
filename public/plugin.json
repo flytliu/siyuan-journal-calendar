@@ -1,0 +1,37 @@
+{
+  "name": "siyuan-journal-calendar",
+  "author": "flytliu",
+  "url": "https://github.com/flytliu/siyuan-journal-calendar",
+  "version": "1.2.0",
+  "minAppVersion": "3.9.0",
+  "backends": [
+    "all"
+  ],
+  "frontends": [
+    "all"
+  ],
+  "disabledInPublish": true,
+  "displayName": {
+    "default": "轻记日历",
+    "zh-CN": "轻记日历"
+  },
+  "description": {
+    "default": "农历节气、放假调休、自定义倒计时与四套配色，支持悬浮预览、分类随记、昨日任务带入和日记图标。",
+    "zh-CN": "农历节气、放假调休、自定义倒计时与四套配色，支持悬浮预览、分类随记、昨日任务带入和日记图标。"
+  },
+  "readme": {
+    "default": "README.md",
+    "zh-CN": "README.md"
+  },
+  "keywords": [
+    "日历",
+    "轻手帐",
+    "日记",
+    "图标",
+    "轻记",
+    "农历",
+    "倒计时"
+  ],
+  "icon": "icon.png",
+  "preview": "preview.png"
+}

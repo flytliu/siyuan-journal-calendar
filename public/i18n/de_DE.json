@@ -1,0 +1,96 @@
+{
+  "openCalendar": "Kalender öffnen",
+  "tabName": "Kalender",
+  "placeholder": "Notizbuch auswählen...",
+  "msg": {
+    "begin": "[Kalender-Plugin]",
+    "notNoteBook": "Aktuelles Notizbuch konnte nicht geladen werden, bitte manuell festlegen",
+    "refreshing": "Wird aktualisiert, bitte warten",
+    "weeklyPathNotSet": "Fehler: Der Speicherpfad für Wochennotizen ist nicht gesetzt.",
+    "confirmCreateDailyNote": "Tagesnotiz existiert nicht. Erstellen?",
+    "failedToCreateWeeklyNote": "Wochennotiz konnte nicht geöffnet/erstellt werden",
+    "confirm": "Bestätigen",
+    "cancel": "Abbrechen",
+    "pleaseConfirm": "Bitte bestätigen",
+    "createdDailyNote": "Tagesnotiz erstellt",
+    "createDailyNoteFailed": "Tagesnotiz konnte nicht erstellt werden",
+    "createdWeeklyNote": "Wochennotiz erstellt",
+    "createWeeklyNoteFailed": "Wochennotiz konnte nicht erstellt werden",
+    "periodicPathAutoDisabled": "Leere Speicherpfade erkannt und zugehörige Schalter automatisch deaktiviert: {items}"
+  },
+  "position": {
+    "title": "Position des Buttons",
+    "topLeft": "Oben links",
+    "topRight": "Oben rechts",
+    "dock": "Dock"
+  },
+  "weekStart": {
+    "title": "Woche beginnt am",
+    "sunday": "Sonntag",
+    "monday": "Montag"
+  },
+  "showWeekNum": {
+    "title": "Kalenderwoche anzeigen"
+  },
+  "weekNumRule": {
+    "title": "Week number rule",
+    "hint": "Calendar week: the week containing Jan 1 is week 1. ISO 8601: the week starts on Monday and the week containing the first Thursday is week 1; it only takes effect when “Week starts on” is set to Monday. Weekly notes with document attributes are unaffected by switching rules; if historical weekly notes have no attributes yet, run “Backfill Now” before changing this setting.",
+    "calendar": "Calendar week",
+    "iso": "ISO 8601"
+  },
+  "backfillAttrs": {
+    "title": "Backfill periodic note attributes",
+    "hint": "Periodic notes created after v0.5.0 already have document attributes automatically. Only notes created before v0.5.0 need backfilling. This scans the weekly/monthly/yearly notes in the current notebook and adds missing attributes, so the calendar can still find them even if you change their storage paths later.",
+    "button": "Backfill Now",
+    "processing": "Processing...",
+    "success": "Backfilled {total} notes: {weekly} weekly, {monthly} monthly, {yearly} yearly.",
+    "nothingToBackfill": "All periodic notes already have attributes. Nothing to backfill.",
+    "error": "Failed to backfill attributes. Check console for details.",
+    "noNotebook": "No notebook selected. Please select a notebook first.",
+    "notSupported": "Backfill is not supported by the current notebook instance."
+  },
+  "settingsTabs": {
+    "basic": "Paneleinstellungen",
+    "periodic": "Periodische Notizen",
+    "advanced": "Erweitert"
+  },
+  "dayRolloverHour": {
+    "title": "Neuer Tag beginnt um",
+    "hint": "Vor dieser Uhrzeit wird „heute“ noch als Vortag behandelt. Beispiel: Bei 02:30 öffnet/erstellt „Heute“ vor 2:30 die Notiz vom Vortag. Stunde 0–23, Minute 0–59.",
+    "hourLabel": "Stunde",
+    "minuteLabel": "Minute"
+  },
+  "confirmCreateDailyNote": {
+    "title": "Vor dem Erstellen der Tagesnotiz bestätigen",
+    "hint": "Wenn aktiviert, erscheint vor dem Erstellen einer fehlenden Tagesnotiz ein Bestätigungsdialog. Deaktivieren zum sofortigen Erstellen."
+  },
+  "weekly": {
+    "enable": "Wochennotizen aktivieren",
+    "pathLabel": "Pfad für Wochennotizen",
+    "templateLabel": "Vorlagenpfad für Wochennotizen",
+    "pathHint": "Sie können Datums-Template-Variablen verwenden, z. B. /Daily Notes/{{now | date \"2006/01\"}}/{{now | date \"2006\"}}-W{{weekly}} — {{weekly}} ist die Wochennummer.",
+    "templateHint": "z. B. weekly-template.md — diese Datei unter workspace/data/templates/ ablegen. Leer lassen, um keine Vorlage anzuwenden.",
+    "pathRequired": "Der Pfad für Wochennotizen ist erforderlich."
+  },
+  "autoCreateWeekly": {
+    "forcedHint": "Erforderlich, da der Pfad der Wochennotiz den Pfad der Tagesnotiz enthält."
+  },
+  "monthly": {
+    "enable": "Monatsnotizen aktivieren",
+    "pathLabel": "Pfad für Monatsnotizen",
+    "templateLabel": "Vorlagenpfad für Monatsnotizen",
+    "pathHint": "Sie können Datums-Template-Variablen verwenden, z. B. /Daily Notes/{{now | date \"2006/01\"}}.",
+    "templateHint": "z. B. monthly-template.md — diese Datei unter workspace/data/templates/ ablegen. Leer lassen, um keine Vorlage anzuwenden.",
+    "pathRequired": "Der Pfad für Monatsnotizen ist erforderlich."
+  },
+  "yearly": {
+    "enable": "Jahresnotizen aktivieren",
+    "pathLabel": "Pfad für Jahresnotizen",
+    "templateLabel": "Vorlagenpfad für Jahresnotizen",
+    "pathHint": "Sie können Datums-Template-Variablen verwenden, z. B. /Daily Notes/Yearly/{{now | date \"2006\"}}.",
+    "templateHint": "z. B. yearly-template.md — diese Datei unter workspace/data/templates/ ablegen. Leer lassen, um keine Vorlage anzuwenden.",
+    "pathRequired": "Der Pfad für Jahresnotizen ist erforderlich."
+  },
+  "fillCurrent": "Fill current daily note icons",
+  "quickJournal": "Quick journal entry"
+}

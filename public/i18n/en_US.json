@@ -1,0 +1,98 @@
+{
+  "openCalendar": "Open Calendar",
+  "tabName": "Calendar",
+  "placeholder": "Select notebook...",
+  "msg": {
+    "begin": "[Calendar Plugin]",
+    "notNoteBook": "Failed to get the current notebook, please set it manually",
+    "refreshing": "Refreshing, please wait",
+    "weeklyPathNotSet": "Error: Weekly notes path is not set.",
+    "confirmCreateDailyNote": "Daily note does not exist. Create it?",
+    "failedToCreateWeeklyNote": "Failed to open/create weekly note",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "pleaseConfirm": "Please Confirm",
+    "createdDailyNote": "Daily note created",
+    "createDailyNoteFailed": "Failed to create daily note",
+    "createdWeeklyNote": "Weekly note created",
+    "createWeeklyNoteFailed": "Failed to create weekly note",
+    "periodicPathAutoDisabled": "Detected empty storage paths and automatically disabled related toggles: {items}"
+  },
+  "position": {
+    "title": "Button entrance position",
+    "topLeft": "Top left",
+    "topRight": "Top right",
+    "dock": "Dock"
+  },
+  "weekStart": {
+    "title": "Week starts on",
+    "sunday": "Sunday",
+    "monday": "Monday"
+  },
+  "showWeekNum": {
+    "title": "Show week number"
+  },
+  "weekNumRule": {
+    "title": "Week number rule",
+    "hint": "Calendar week: the week containing Jan 1 is week 1. ISO 8601: the week starts on Monday and the week containing the first Thursday is week 1; it only takes effect when “Week starts on” is set to Monday. Weekly notes with document attributes are unaffected by switching rules; if historical weekly notes have no attributes yet, run “Backfill Now” before changing this setting.",
+    "calendar": "Calendar week",
+    "iso": "ISO 8601"
+  },
+  "backfillAttrs": {
+    "title": "Backfill periodic note attributes",
+    "hint": "Periodic notes created after v0.5.0 already have document attributes automatically. Only notes created before v0.5.0 need backfilling. This scans the weekly/monthly/yearly notes in the current notebook and adds missing attributes, so the calendar can still find them even if you change their storage paths later.",
+    "button": "Backfill Now",
+    "processing": "Processing...",
+    "success": "Backfilled {total} notes: {weekly} weekly, {monthly} monthly, {yearly} yearly.",
+    "nothingToBackfill": "All periodic notes already have attributes. Nothing to backfill.",
+    "error": "Failed to backfill attributes. Check console for details.",
+    "noNotebook": "No notebook selected. Please select a notebook first.",
+    "notSupported": "Backfill is not supported by the current notebook instance."
+  },
+  "settingsTabs": {
+    "basic": "Panel Settings",
+    "periodic": "Periodic Notes Settings",
+    "advanced": "Advanced"
+  },
+  "dayRolloverHour": {
+    "title": "New day starts at",
+    "hint": "Before this time, \"today\" is still treated as the previous day. For example, with 02:30, clicking Today before 2:30 AM opens/creates yesterday's daily note. Hour 0–23, minute 0–59.",
+    "hourLabel": "Hour",
+    "minuteLabel": "Minute"
+  },
+  "confirmCreateDailyNote": {
+    "title": "Confirm before creating daily note",
+    "hint": "When enabled, clicking a date without a daily note shows a confirmation dialog before creating it. Turn off to create immediately."
+  },
+  "weekly": {
+    "enable": "Enable weekly notes",
+    "pathLabel": "Weekly notes path",
+    "templateLabel": "Weekly template path",
+    "pathHint": "You can use date template variables, e.g. /Daily Notes/{{now | date \"2006/01\"}}/{{now | date \"2006\"}}-W{{weekly}} — {{weekly}} is the week number.",
+    "templateHint": "e.g. weekly-template.md — place this file under workspace/data/templates/. Leave empty to skip template rendering.",
+    "pathRequired": "Weekly notes path is required."
+  },
+  "autoCreateWeekly": {
+    "title": "Automatically create weekly note",
+    "hint": "When creating a daily note, create the current weekly note if it does not exist.",
+    "forcedHint": "Forced on because the weekly note path contains the daily note path."
+  },
+  "monthly": {
+    "enable": "Enable monthly notes",
+    "pathLabel": "Monthly notes path",
+    "templateLabel": "Monthly template path",
+    "pathHint": "You can use date template variables, e.g. /Daily Notes/{{now | date \"2006/01\"}}.",
+    "templateHint": "e.g. monthly-template.md — place this file under workspace/data/templates/. Leave empty to skip template rendering.",
+    "pathRequired": "Monthly notes path is required."
+  },
+  "yearly": {
+    "enable": "Enable yearly notes",
+    "pathLabel": "Yearly notes path",
+    "templateLabel": "Yearly template path",
+    "pathHint": "You can use date template variables, e.g. /Daily Notes/Yearly/{{now | date \"2006\"}}.",
+    "templateHint": "e.g. yearly-template.md — place this file under workspace/data/templates/. Leave empty to skip template rendering.",
+    "pathRequired": "Yearly notes path is required."
+  },
+  "fillCurrent": "Fill current daily note icons",
+  "quickJournal": "Quick journal entry"
+}

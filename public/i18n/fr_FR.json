@@ -1,0 +1,96 @@
+{
+  "openCalendar": "calendrier ouvert",
+  "tabName": "Calendrier",
+  "placeholder": "Sélectionnez le bloc-notes...",
+  "msg": {
+    "begin": "[Plug-in de calendrier]",
+    "notNoteBook": "Impossible d'obtenir le bloc-notes actuel, veuillez le définir manuellement",
+    "refreshing": "Actualisation, veuillez patienter",
+    "weeklyPathNotSet": "Erreur : le chemin des notes hebdomadaires n'est pas défini.",
+    "confirmCreateDailyNote": "Le journal n'existe pas, voulez-vous le créer ?",
+    "failedToCreateWeeklyNote": "Échec de l'ouverture/création de la note hebdomadaire",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "pleaseConfirm": "S'il vous plaît confirmer",
+    "createdDailyNote": "Journal créé",
+    "createDailyNoteFailed": "Échec de la création du journal",
+    "createdWeeklyNote": "Note hebdomadaire créée",
+    "createWeeklyNoteFailed": "Échec de la création de la note hebdomadaire",
+    "periodicPathAutoDisabled": "Des chemins de stockage vides ont été détectés et les interrupteurs correspondants ont été désactivés automatiquement : {items}"
+  },
+  "position": {
+    "title": "Position d'entrée du bouton",
+    "topLeft": "En haut à gauche",
+    "topRight": "En haut à droite",
+    "dock": "Dock"
+  },
+  "weekStart": {
+    "title": "La semaine commence le",
+    "sunday": "Dimanche",
+    "monday": "Lundi"
+  },
+  "showWeekNum": {
+    "title": "Afficher le numéro de semaine"
+  },
+  "weekNumRule": {
+    "title": "Week number rule",
+    "hint": "Calendar week: the week containing Jan 1 is week 1. ISO 8601: the week starts on Monday and the week containing the first Thursday is week 1; it only takes effect when “Week starts on” is set to Monday. Weekly notes with document attributes are unaffected by switching rules; if historical weekly notes have no attributes yet, run “Backfill Now” before changing this setting.",
+    "calendar": "Calendar week",
+    "iso": "ISO 8601"
+  },
+  "backfillAttrs": {
+    "title": "Backfill periodic note attributes",
+    "hint": "Periodic notes created after v0.5.0 already have document attributes automatically. Only notes created before v0.5.0 need backfilling. This scans the weekly/monthly/yearly notes in the current notebook and adds missing attributes, so the calendar can still find them even if you change their storage paths later.",
+    "button": "Backfill Now",
+    "processing": "Processing...",
+    "success": "Backfilled {total} notes: {weekly} weekly, {monthly} monthly, {yearly} yearly.",
+    "nothingToBackfill": "All periodic notes already have attributes. Nothing to backfill.",
+    "error": "Failed to backfill attributes. Check console for details.",
+    "noNotebook": "No notebook selected. Please select a notebook first.",
+    "notSupported": "Backfill is not supported by the current notebook instance."
+  },
+  "settingsTabs": {
+    "basic": "Paramètres du panneau",
+    "periodic": "Paramètres des notes périodiques",
+    "advanced": "Avancé"
+  },
+  "dayRolloverHour": {
+    "title": "La nouvelle journée commence à",
+    "hint": "Avant cette heure, « aujourd'hui » est encore traité comme la veille. Par exemple, avec 02:30, cliquer sur Aujourd'hui avant 2 h 30 ouvre/crée la note de la veille. Heure 0–23, minute 0–59.",
+    "hourLabel": "Heure",
+    "minuteLabel": "Minute"
+  },
+  "confirmCreateDailyNote": {
+    "title": "Confirmer avant de créer la note quotidienne",
+    "hint": "Si activé, cliquer sur une date sans note quotidienne affiche une confirmation. Désactivez pour créer immédiatement."
+  },
+  "weekly": {
+    "enable": "Activer les notes hebdomadaires",
+    "pathLabel": "Chemin des notes hebdomadaires",
+    "templateLabel": "Chemin du modèle hebdomadaire",
+    "pathHint": "Vous pouvez utiliser des variables de modèle de date, p.ex. /Daily Notes/{{now | date \"2006/01\"}}/{{now | date \"2006\"}}-W{{weekly}} — {{weekly}} est le numéro de la semaine.",
+    "templateHint": "p.ex. weekly-template.md — placez ce fichier dans workspace/data/templates/. Laisser vide pour ne pas rendre le modèle.",
+    "pathRequired": "Le chemin des notes hebdomadaires est requis."
+  },
+  "autoCreateWeekly": {
+    "forcedHint": "Requis car le chemin de la note hebdomadaire contient celui de la note quotidienne."
+  },
+  "monthly": {
+    "enable": "Activer les notes mensuelles",
+    "pathLabel": "Chemin des notes mensuelles",
+    "templateLabel": "Chemin du modèle mensuel",
+    "pathHint": "Vous pouvez utiliser des variables de modèle de date, p.ex. /Daily Notes/{{now | date \"2006/01\"}}.",
+    "templateHint": "p.ex. monthly-template.md — placez ce fichier dans workspace/data/templates/. Laisser vide pour ne pas rendre le modèle.",
+    "pathRequired": "Le chemin des notes mensuelles est requis."
+  },
+  "yearly": {
+    "enable": "Activer les notes annuelles",
+    "pathLabel": "Chemin des notes annuelles",
+    "templateLabel": "Chemin du modèle annuel",
+    "pathHint": "Vous pouvez utiliser des variables de modèle de date, p.ex. /Daily Notes/Yearly/{{now | date \"2006\"}}.",
+    "templateHint": "p.ex. yearly-template.md — placez ce fichier dans workspace/data/templates/. Laisser vide pour ne pas rendre le modèle.",
+    "pathRequired": "Le chemin des notes annuelles est requis."
+  },
+  "fillCurrent": "Fill current daily note icons",
+  "quickJournal": "Quick journal entry"
+}
