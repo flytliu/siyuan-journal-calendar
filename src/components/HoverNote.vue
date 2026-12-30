@@ -8,10 +8,11 @@
    <template v-else-if="data">
     <section v-if="data.tasks.length">
      <h4>今日重点 <small>完成 {{data.tasks.filter(t=>t.done).length}} / {{data.tasks.length}}</small></h4>
+     <div class="task-meter"><i :style="{width:(100*data.tasks.filter(t=>t.done).length/data.tasks.length)+'%'}"></i></div>
      <p v-for="(task,i) in data.tasks.slice(0,3)" :key="i" :class="{done:task.done}"><i>{{task.done?'✓':''}}</i><span>{{task.text}}</span></p>
     </section>
     <section v-if="data.notes.length">
-     <h4>今日随记 <small>最近 {{Math.min(2,data.notes.length)}} 条</small></h4>
+     <h4>今日随记 <small>共 {{data.notes.length}} 条{{data.notes.length>2?" · 最近 2 条":""}}</small></h4>
      <p v-for="(line,i) in data.notes.slice(-2)" :key="i"><span>{{line}}</span></p>
     </section>
     <section v-if="data.plan||data.moment"><h4>{{data.plan?'明日计划':'今日回顾'}}</h4><p><span>{{data.plan||data.moment}}</span></p></section>
@@ -84,4 +85,6 @@ p i{flex:none;border:1px solid #9faead;border-radius:4px;width:12px;height:12px;
 .done span{text-decoration:line-through}
 .jc-meta{font-size:12px;line-height:1.7;margin-bottom:7px;color:color-mix(in srgb,var(--jc-main) 72%,var(--b3-theme-on-background));overflow-wrap:anywhere}
 .jc-meta.extra{font-weight:600}
+.task-meter{height:4px;margin:8px 0;border-radius:4px;background:var(--b3-border-color);overflow:hidden}
+.task-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--jc-main),var(--jc-second));border-radius:4px}
 </style>

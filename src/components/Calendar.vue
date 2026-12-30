@@ -75,7 +75,7 @@
             <div class="day-content" role="button" tabindex="0" :data-date="date.format('YYYY-MM-DD')"
                  :aria-label="date.format('YYYY-MM-DD')+' '+meta(date).details.join(' ')+dayStatus(date)" @pointerenter="hover($event,date)" @pointerleave="peek?.hide()" @pointerdown="peek?.hide()"
                  @keydown.enter.stop.prevent="openDailyNote(date)" @keydown.space.stop.prevent="openDailyNote(date)"
-                 @click.stop="openDailyNote(date)">
+                 @contextmenu.stop.prevent="actions($event,date)" @click.stop="openDailyNote(date)">
               <!-- 日期数字 -->
               <span class="day-number">{{date.date()}}</span>
               <span v-if="meta(date).mark" class="jc-flag" :class="{shift:meta(date).mark==='班'}">{{meta(date).mark}}</span>
@@ -91,10 +91,10 @@
     </table>
     <div class="jc-events" :class="{'jc-open':expandedEvents}" v-if="dates.length">
       <button class="event-compact" @click="expandedEvents=!expandedEvents" :aria-expanded="expandedEvents">
-       <span v-if="expandedEvents">倒计时 · {{dates.length}} 项</span><template v-else><span>{{dates[0].name}}</span><b>{{eventLabel(dates[0])}}</b></template><small>{{expandedEvents?'收起':'全部 '+dates.length+' ›'}}</small>
+       <span v-if="expandedEvents">倒计时 · {{dates.length}} 项</span><template v-else><i v-if="dates[0].color" :style="{background:dates[0].color}"></i><span>{{dates[0].pinned?'★ ':''}}{{dates[0].name}}</span><b>{{eventLabel(dates[0])}}</b></template><small>{{expandedEvents?'收起':'全部 '+dates.length+' ›'}}</small>
       </button>
       <button v-for="ev in dates.slice(0,expandedEvents?dates.length:2)" :key="ev.date+ev.name" class="jc-event" :title="ev.date+' · 定位日期'" @click="point(ev.date)">
-        <i></i><span>{{ev.name}}</span><small>{{ev.date.slice(5).replace('-','/')}}</small><b>{{eventLabel(ev)}}</b>
+        <i :style="{background:ev.color}"></i><span>{{ev.pinned?'★ ':''}}{{ev.name}}</span><small>{{ev.date.slice(5).replace('-','/')}}</small><b>{{eventLabel(ev)}}</b>
       </button>
       <div class="event-actions">
        <button class="jc-more" v-if="dates.length>2" @click="expandedEvents=!expandedEvents">{{expandedEvents?'收起':'展开全部 '+dates.length+' 项'}}</button>
@@ -115,7 +115,8 @@
 <script setup lang="ts">
 import { ref, computed, watch, toRefs, onMounted, onBeforeUnmount } from 'vue';
 import dayjs from 'dayjs';
-import {showMessage} from 'siyuan';
+import {review} from '../desk';
+import {Menu,showMessage} from 'siyuan';
 import {calendarDay,upcoming,eventLabel} from '../almanac';
 import {dailyInfo,entries,writable,settings,recordsChanged,preferences} from '../journal';
 import * as api from '@/api/api';
@@ -156,6 +157,22 @@ watch([dayRolloverHour,dayRolloverMinute],refreshClock);
 watch(recordsChanged,()=>{peek.value?.hide();scheduleRefreshAfterMutation()});
 const expandedEvents=ref(false);
 const dates=computed(()=>upcoming(preferences,clock.value));
+function actions(e:MouseEvent,d:dayjs.Dayjs){
+ peek.value?.hide();
+ const book=notebook.value;
+ if(!book||busy.value)return;
+ const key=d.format('YYYY-MM-DD');
+ const menu=new Menu('jc-day-actions');
+ const add=(label:string,fn:()=>unknown)=>menu.addItem({label,click:()=>{void Promise.resolve().then(fn).catch(err=>showMessage(err.message||'操作失败',4000,'error'))}});
+ add('打开或新建日记',()=>openDailyNote(d));
+ if(key<=getEffectiveNow().format('YYYY-MM-DD'))add('快速补记 · '+d.format('M 月 D 日'),()=>entry(book,key,true));
+ add('查看当日随记',()=>review(book,'时间轴',key,'日'));
+ menu.addSeparator();
+ add('查看待办',()=>review(book,'待办',key,'7天'));
+ add('预览本周周报',()=>review(book,'复盘',key,'周'));
+ add('预览本月月报',()=>review(book,'复盘',key,'月'));
+ menu.open({x:e.clientX,y:e.clientY});
+}
 function point(key:string){
  const target=dayjs(key);
  selectedDate.value=key;

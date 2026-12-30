@@ -4,7 +4,7 @@ import {fetchSyncPost, showMessage} from 'siyuan';
 import builtin from './journal.md?raw';
 export {builtin};
 export const defaults={book:'',year:'1f4c6',month:'1f237-fe0f',day:'1',color:'#d23f31',auto:true,native:true,hover:true,bringPlan:true,bringTasks:true,ignoreLines:'',
- lunar:true,terms:true,holidays:true,newYear:true,spring:true,palette:'mint',tint:true,events:[] as EventDate[]};
+ lunar:true,terms:true,holidays:true,newYear:true,spring:true,pinYear:false,pinSpring:false,manualOrder:false,palette:'mint',tint:true,events:[] as EventDate[]};
 export type Options=typeof defaults;
 export function copyOptions(opt:Options){
  return {...opt,events:opt.events.map(e=>({...e}))};
@@ -46,7 +46,10 @@ export const templates=async():Promise<string[]> => (await api('template/manage'
 export async function saveSource(content:string){
  if(!content.trim())throw Error('模板不能为空');
  const names=await templates();
- const stem='轻手帐日历 · 每日记录';
+ for(const path of names.filter(x=>/^轻手帐日历 · 每日记录(?: \d+)?\.md$/.test(x))){
+  if((await api('template/manage',{action:'read',path})).content===content)return path;
+ }
+ const stem='轻记日历 · 每日记录';
  for(let i=1;i<1000;i++){
   const path=stem+(i===1?'':' '+i)+'.md';
   if(names.includes(path)){
@@ -88,8 +91,8 @@ export function ignoredText(raw:string){
  // Hex literals keep custom template text separate from SQL syntax.
  return values.map(v=>"CAST(X'"+Array.from(new TextEncoder().encode(v),b=>b.toString(16).padStart(2,'0')).join('')+"' AS TEXT)").join(',');
 }
-export type Entry={id:string,date:string,filled:boolean};
-export async function entries(book:string,prefix:string,checkBody=false):Promise<Entry[]>{
+export type Entry={id:string,date:string,filled:boolean,ambiguous?:boolean};
+export async function entries(book:string,prefix:string,checkBody=false,verifyMarkers=false):Promise<Entry[]>{
  validate(book);
  if(!/^\d{4}(\d{2})?$/.test(prefix))throw Error('日期范围无效');
  const result:Entry[]=[];
@@ -100,13 +103,14 @@ export async function entries(book:string,prefix:string,checkBody=false):Promise
     (length(trim(replace(replace(p.content,'　',''),'​','')))>0 and trim(p.content) not in (${ignoredText(preferences.ignoreLines)})
     and not (p.type='h' and p.created=b.created and p.created=p.updated)
     and p.content not like '%月%日%·%星期%·%周' and p.content not like '距 % 年元旦还有 % 天')))`:'0';
-  const rows=await query(`SELECT b.id,a.name,a.value,${body} as written FROM blocks b JOIN attributes a ON a.block_id=b.id WHERE b.box='${book}' AND b.type='d' AND a.name like 'custom-dailynote-${prefix}%' AND b.id>'${last}' ORDER BY b.id LIMIT 40`);
+  const markers=verifyMarkers?"(select count(*) from attributes m where m.block_id=b.id and m.name like 'custom-dailynote-%')":"1";
+  const rows=await query(`SELECT b.id,a.name,a.value,${body} as written,${markers} as markerCount FROM blocks b JOIN attributes a ON a.block_id=b.id WHERE b.box='${book}' AND b.type='d' AND a.name like 'custom-dailynote-${prefix}%' AND b.id>'${last}' ORDER BY b.id LIMIT 40`);
   if(!rows.length)break;
   for(const row of rows){
    const key=String(row.value);
    if(row.name!=='custom-dailynote-'+key||!/^\d{8}$/.test(key))continue;
    const date=key.slice(0,4)+'-'+key.slice(4,6)+'-'+key.slice(6);
-   if(validDate(date))result.push({id:validate(row.id),date,filled:!!Number(row.written)});
+   if(validDate(date))result.push({id:validate(row.id),date,filled:!!Number(row.written),ambiguous:verifyMarkers&&Number(row.markerCount)!==1});
   }
   const next=validate(rows[rows.length-1].id);
   if(next<=last)throw Error('日记索引分页异常');

@@ -81,7 +81,7 @@ function isEnglishLocale(): boolean {
 }
 
 function getWidgetTitle(): string {
-  return isEnglishLocale() ? 'Calendar · Recent periodic notes' : '轻手帐 · 近期周期笔记';
+  return isEnglishLocale() ? 'Calendar · Recent periodic notes' : '轻记日历 · 近期周期笔记';
 }
 
 function getWidgetDescription(): string {
@@ -147,7 +147,7 @@ function createHomeModuleOptions(openCalendar?: () => void): HomeModuleOptions {
       pluginId: 'siyuan-journal-calendar',
       name: '轻记日历',
       icon: 'iconCalendar',
-      version: '1.2.0',
+      version: '1.3.0',
     },
     readOnly: true,
     // v0.16.x uses the presence of an open callback when deciding whether a

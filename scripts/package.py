@@ -8,7 +8,7 @@ os.chdir(root)
 out = root / 'output'
 out.mkdir(exist_ok=True)
 manifest = json.loads(Path('dist/plugin.json').read_text())
-assert manifest == json.loads(Path('public/plugin.json').read_text())
+assert manifest == json.loads(Path('public/plugin.json').read_text()) == json.loads(Path('plugin.json').read_text())
 assert manifest['version'] == json.loads(Path('package.json').read_text())['version']
 stem = '轻记日历-v' + manifest['version']
 def pack(name, files, base, required):
@@ -26,4 +26,4 @@ files = [Path(f) for f in ['LICENSE','README.md','DEVELOPMENT.md','CHANGELOG.md'
 files += list(Path('.').glob('tsconfig*.json'))
 for directory in ['src','public','tests','scripts']:
     files += list(Path(directory).rglob('*'))
-pack('源码', files, Path('.'), ['src/index.ts','src/journal.md','public/plugin.json','scripts/package.py','tests/journal.test.mjs'])
+pack('源码', files, Path('.'), ['src/index.ts','src/journal.md','public/plugin.json','scripts/package.py','tests/journal.test.mjs','tests/review.test.mjs','src/review.ts','src/components/ReviewDesk.vue'])

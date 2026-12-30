@@ -82,3 +82,13 @@ test('Invalid and duplicate events are rejected before saving',()=>{
  for(const items of [[e,e],[ev('2027-02-29')],[ev('1900-12-31')],[{...e,name:'  '}],[{...e,repeat:'monthly'}]])assert.throws(()=>validateEvents(items));
  assert.doesNotThrow(()=>validateEvents([e,ev('2001-01-20','lunar')]));
 });
+test('Pins take priority, optional manual order, safe palette and duplicate preservation',()=>{
+ const events=[{...ev('2027-02-20','once','验收'),color:'sky'},ev('2026-12-26','once','例会'),{...ev('2027-03-10'),pinned:true}];
+ const o={events,newYear:true,spring:true,pinYear:true};
+ const today='2026-12-23';
+ assert.deepEqual(upcoming(o,today).map(x=>x.name),['元旦','生日','例会','春节','验收']);
+ assert.deepEqual(upcoming({...o,manualOrder:true},today).map(x=>x.name),['生日','元旦','验收','例会','春节']);
+ assert.equal(upcoming(o,today).at(-1).color,'#336fc7');
+ const dup=upcoming({...o,events:[{...ev('2027-01-01','once','元旦'),color:'invalid'}]},today);
+ assert.equal(dup.length,2);assert.equal(dup[0].pinned,true);assert.equal(dup[0].color,undefined);
+});

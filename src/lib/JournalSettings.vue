@@ -1,6 +1,6 @@
 <template>
  <div class="jc-form">
-  <div class="jc-intro">轻手帐 <span>日记与图标</span></div>
+  <div class="jc-intro">轻记日历 <span>日记与图标</span></div>
   <label>默认笔记本
    <select v-model="draft.book" class="b3-select" :disabled="running">
     <option disabled value="">请选择</option>

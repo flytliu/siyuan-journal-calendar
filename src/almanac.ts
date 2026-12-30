@@ -1,9 +1,9 @@
 import table from './lunar-data.json';
 
-export type EventDate={name:string,date:string,repeat:'once'|'yearly'|'lunar'};
+export type EventDate={name:string,date:string,repeat:'once'|'yearly'|'lunar',pinned?:boolean,color?:string};
 export type DisplayOptions={lunar:boolean,holidays:boolean,terms:boolean};
-export type EventOptions={newYear:boolean,spring:boolean,events:EventDate[]};
-export type Occasion={name:string,date:string,days:number};
+export type EventOptions={newYear:boolean,spring:boolean,events:EventDate[],pinYear?:boolean,pinSpring?:boolean,manualOrder?:boolean};
+export type Occasion={name:string,date:string,days:number,pinned?:boolean,color?:string};
 export const palettes=[
  {id:'mint',label:'薄荷绿',primary:'#13896f',secondary:'#488fc7',warm:'#ee9360'},
  {id:'sky',label:'晴空蓝',primary:'#336fc7',secondary:'#32aeaf',warm:'#fa9763'},
@@ -109,14 +109,19 @@ export function nextDate(ev:EventDate,from:string){
 }
 export function upcoming(opts:EventOptions,today:string):Occasion[]{
  const all:EventDate[]=[...opts.events];
- if(opts.newYear)all.push({name:'元旦',date:'1901-01-01',repeat:'yearly'});
- if(opts.spring)all.push({name:'春节',date:'1901-02-19',repeat:'lunar'});
+ if(opts.newYear)all.push({name:'元旦',date:'1901-01-01',repeat:'yearly',pinned:opts.pinYear});
+ if(opts.spring)all.push({name:'春节',date:'1901-02-19',repeat:'lunar',pinned:opts.pinSpring});
  const unique=new Map<string,Occasion>();
  for(const event of all){
   const date=nextDate(event,today),name=event.name.trim();
-  if(date&&name)unique.set(date+'|'+name,{name,date,days:ordinal(date)-ordinal(today)});
+  if(!date||!name)continue;
+  const key=date+'|'+name;
+  const old=unique.get(key);
+  if(old){if(event.pinned)old.pinned=true;continue}
+  const color=palettes.find(p=>p.id===event.color)?.primary;
+  unique.set(key,{name,date,days:ordinal(date)-ordinal(today),pinned:!!event.pinned,color});
  }
- return [...unique.values()].sort((a,b)=>a.days-b.days);
+ return [...unique.values()].sort((a,b)=>Number(b.pinned)-Number(a.pinned)||(opts.manualOrder?0:a.days-b.days));
 }
 export function eventLabel(e:Occasion){return e.days===0?'今天':e.days===1?'明天':'还有 '+e.days+' 天'}
 

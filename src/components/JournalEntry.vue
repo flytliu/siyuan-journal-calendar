@@ -1,6 +1,7 @@
 <template>
  <div class="jc-entry" :style="colors(preferences.palette)" @keydown.stop="key">
-  <div class="destination"><span>{{book.name}}</span><b>{{date}}</b></div>
+  <div class="destination"><span>{{book.name}}</span><input v-if="quick" aria-label="记录日期" type="date" class="b3-text-field entry-date" :value="date" required min="1901-01-01" :max="today" :disabled="busy" @input="changeDate"/> <b v-else>{{date}}</b></div>
+  <div v-if="quick&&date!==today" class="jc-backdate">补记至 {{date}} · 显示当前保存时间</div>
   <div v-if="info.length" class="date-info">{{info.join(" · ")}}</div>
   <template v-if="quick">
    <div class="kinds">
@@ -31,73 +32,90 @@ import {computed,ref,onMounted,onBeforeUnmount,nextTick} from 'vue';
 import {calendarDay,colors} from '../almanac';
 import dayjs from 'dayjs';
 import {showMessage} from 'siyuan';
-import {createDay,dailyInfo,preferences,recordsChanged,writable,api} from '../journal';
+import {validDate,createDay,dailyInfo,preferences,recordsChanged,writable,api} from '../journal';
 import {carry,capture,previous,kinds,type Kind,Unconfirmed,distinct} from '../records';
 import {autoCreateWeekly,confirmCreateDailyNote} from '../hooks/useSiYuan';
 import {getEffectiveNow} from '../utils/dayRollover';
 import type {CusNotebook} from '../utils/notebook';
 const props=defineProps<{book:CusNotebook,date:string,quick:boolean,close:(id?:string)=>void}>();
-const {book,date,quick,close}=props;
-const info=computed(()=>calendarDay(date,preferences).details);
+const {book,quick,close}=props;
+const today=getEffectiveNow().format('YYYY-MM-DD');
+const date=ref(props.date);
+const info=computed(()=>calendarDay(date.value,preferences).details);
 const input=ref<HTMLTextAreaElement>(),text=ref(''),kind=ref<Kind>('工作');
 const existing=ref(''),busy=ref(false),blocked=ref(false),loading=ref(true),error=ref(''),notice=ref('');
-const yesterday=dayjs(date).subtract(1,'day').format('YYYY-MM-DD');
+const yesterday=computed(()=>dayjs(date.value).subtract(1,'day').format('YYYY-MM-DD'));
 const plan=ref(''),usePlan=ref(true),todo=ref<string[]>([]),chosen=ref<string[]>([]);
 const picked=computed(()=>distinct([usePlan.value?plan.value:'',...todo.value.filter(t=>chosen.value.includes(t))]));
 let disposed=false;
 onBeforeUnmount(()=>{disposed=true});
-onMounted(async()=>{
- input.value?.focus();
+let serial=0;
+function changeDate(e:Event){
+ const field=e.target as HTMLInputElement;
+ if(!validDate(field.value)||field.value<'1901-01-01'||field.value>today){
+  serial++;loading.value=false;error.value='请选择今天或之前的有效日期';blocked.value=true;return
+ }
+ date.value=field.value;
+ void load();
+}
+onMounted(()=>{input.value?.focus();void load()});
+async function load(){
+ const token=++serial,key=date.value;
+ loading.value=true;blocked.value=false;error.value='';notice.value='';existing.value='';
+ plan.value='';todo.value=[];chosen.value=[];usePlan.value=true;
  try{
-  const old=await dailyInfo(book.id,date);
+  const old=await dailyInfo(book.id,key);
+  if(token!==serial||disposed)return;
   if(old.existed){
    existing.value=old.id;
-   if(!quick&&!disposed)close(old.id);
+   if(!quick)close(old.id);
    return
   }
   if(!book.dailyNoteTemplatePath)throw Error('请先在日历齿轮中保存日记模板。');
-  if(preferences.bringPlan||preferences.bringTasks){
+  if((!quick||key===today)&&(preferences.bringPlan||preferences.bringTasks)){
    try{
-    const prev=await previous(book.id,yesterday);
+    const prev=await previous(book.id,yesterday.value);
+    if(token!==serial||disposed)return;
     if(preferences.bringPlan)plan.value=prev.plan;
     if(preferences.bringTasks)todo.value=prev.todo.filter(t=>t!==plan.value)
-   }catch{notice.value='前一天的日记无法唯一确认，已跳过带入。'}
+   }catch{if(token===serial)notice.value='前一天的日记无法唯一确认，已跳过带入。'}
   }
- }catch(e:any){error.value=e.message;blocked.value=true}
- finally{loading.value=false}
+ }catch(e:any){if(token===serial){error.value=e.message;blocked.value=true}}
+ finally{if(token===serial)loading.value=false}
  if(!quick&&!disposed&&!blocked.value&&!confirmCreateDailyNote.value&&!todo.value.length&&!notice.value)await commit()
-});
+}
 function key(e:KeyboardEvent){
  if(!e.isComposing&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();void commit()}
 }
 async function commit(){
  if(busy.value||blocked.value||loading.value||disposed||(quick&&!text.value.trim()))return;
  busy.value=true;error.value='';
+ const target=date.value;
  try{
   writable();
-  if(quick&&getEffectiveNow().format('YYYY-MM-DD')!==date)throw Error('日期已切换，请复制内容后重开随记。');
+  if(quick&&getEffectiveNow().format('YYYY-MM-DD')!==today)throw Error('日期已切换，请复制内容后重开随记。');
   const now=dayjs().format('HH:mm');
   await api('sqlite/flushTransaction',{});
   if(disposed)return;
-  const check=await dailyInfo(book.id,date);
+  const check=await dailyInfo(book.id,target);
   if(disposed)return;
   if(existing.value&&(!check.existed||check.id!==existing.value))throw Error('日记已变化，请重新核对。');
   const selected=picked.value;
   let fresh=false;
-  const id=check.existed?check.id:await createDay(book.id,date,async()=>{
+  const id=check.existed?check.id:await createDay(book.id,target,async()=>{
    if(disposed)throw Error('已取消');
-   await book.ensurePeriodNotes(dayjs(date).toDate(),autoCreateWeekly.value,true)
+   await book.ensurePeriodNotes(dayjs(target).toDate(),autoCreateWeekly.value,true)
   },async newID=>{
    fresh=true;
    if(!selected.length)return;
-   const prev=await previous(book.id,yesterday);
+   const prev=await previous(book.id,yesterday.value);
    const available=[prev.plan,...prev.todo];
-   await carry(book.id,date,newID,selected.filter(t=>available.includes(t)));
+   await carry(book.id,target,newID,selected.filter(t=>available.includes(t)));
   });
   if(!fresh&&selected.length)showMessage('已有当天日记，已保留原有重点。');
   if(quick){
-   await capture(book.id,date,id,kind.value,now,text.value);
-   showMessage('已保存到 '+date+' · '+kind.value+'  '+now,3000);
+   await capture(book.id,target,id,kind.value,now,text.value);
+   showMessage('已保存到 '+target+' · '+kind.value+'  '+now,3000);
   }
   recordsChanged.value++;
   if(!disposed)close(id)
@@ -138,4 +156,6 @@ footer{justify-content:flex-end;margin-top:17px;flex-wrap:wrap}
 footer small{margin-right:auto}
 .save{background:color-mix(in srgb,var(--jc-main) 92%,black);color:white;border-radius:7px}
 button:disabled{opacity:.5;cursor:default}
+.entry-date{max-width:150px;min-width:115px;color:inherit}
+.jc-backdate{font-size:12px;margin-bottom:12px;color:color-mix(in srgb,var(--jc-main) 68%,var(--b3-theme-on-background))}
 </style>

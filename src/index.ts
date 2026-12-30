@@ -1,3 +1,4 @@
+import {closeDesk} from './desk';
 import App from './App.vue';
 import {quickEntry,closeEntry} from './entry';
 import {watchNative} from './native';
@@ -51,7 +52,9 @@ export default class JournalCalendarPlugin extends Plugin {
        .protyle-wysiwyg :is([custom-dj-section="focus"],[custom-dj-section="timeline"],[custom-dj-section="reflection"]){
          box-shadow:inset 0 0 0 100vmax color-mix(in srgb,var(--jc-card) 9%,transparent)}
        .protyle-wysiwyg :is([custom-dj-section="focus"],[custom-dj-section="timeline"],[custom-dj-section="reflection"])>.h3{
-         color:color-mix(in srgb,var(--jc-card) 68%,var(--b3-theme-on-background))!important}`:'';
+         color:color-mix(in srgb,var(--jc-card) 68%,var(--b3-theme-on-background))!important}
+       html[data-theme-mode="dark"] .protyle-wysiwyg :is([custom-dj-section="focus"],[custom-dj-section="timeline"],[custom-dj-section="reflection"])>.h3{
+         color:color-mix(in srgb,var(--jc-card) 52%,white)!important}`:'';
 
     if(!this.style.isConnected)document.head.append(this.style);
   }
@@ -100,7 +103,7 @@ export default class JournalCalendarPlugin extends Plugin {
   onunload() {
     stop();
     this.style?.remove();
-    this.unwatch?.();closeEntry();
+    this.unwatch?.();closeDesk();closeEntry();
     this.dialog?.destroy();
     unregisterSpeedSwitchModule();
     console.log(this.i18n.byePlugin);
@@ -324,7 +327,7 @@ export default class JournalCalendarPlugin extends Plugin {
         settingsSaved = true;
         dialog.destroy();
         revision.value++;
-        showMessage(position.value===settingsSnapshot.position?'轻手帐设置已保存':'设置已保存，重启思源后切换入口位置。',4000);
+        showMessage(position.value===settingsSnapshot.position?'轻记日历设置已保存':'设置已保存，重启思源后切换入口位置。',4000);
       }catch(e:any){
         showMessage(e.message||'设置保存失败，请检查笔记本配置。',6000,'error');
         saveBtn.disabled=false;

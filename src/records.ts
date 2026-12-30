@@ -45,17 +45,25 @@ export function analyze(dom:string){
   const root=parse(dom),focus=section(root,'focus'),timeline=section(root,'timeline'),reflection=section(root,'reflection');
   const tasks=Array.from((focus||root).querySelectorAll('[data-type="NodeListItem"][data-subtype="t"]')).map(li=>{
     const p=li.querySelector(':scope > [data-type="NodeParagraph"]');
-    return {text:p?readable(p):'',done:!!li.getAttribute('data-task')?.trim()||li.classList.contains('protyle-task--done')};
+    return {id:node(li),text:p?readable(p):'',done:!!li.getAttribute('data-task')?.trim()||li.classList.contains('protyle-task--done')};
   }).filter(t=>t.text);
   const prompts=Array.from(reflection?.querySelectorAll(':scope > [data-type="NodeParagraph"]')||[]);
   const i=prompts.findIndex(p=>readable(p)==='明天先做的一件事');
   const plan=i>=0&&prompts[i+1]?readable(prompts[i+1]):'';
-  const notes=Array.from((timeline||root).querySelectorAll('[data-type="NodeParagraph"]'))
+  const lines=Array.from((timeline||root).querySelectorAll('[data-type="NodeParagraph"]'))
     .filter(p=>!p.closest('[data-subtype="t"],[custom-dj-section="year"],[custom-dj-section="reflection"]'))
-    .map(readable).filter(t=>t&&t.replace(/\s/g,'')!=='工作·生活·灵感');
+    .map(p=>{
+      const raw=readable(p);
+      const tag=p.querySelector('[data-type~="tag"]')?.textContent?.trim();
+      const match=raw.match(/^(?:(\d{2}:\d{2})\s+)?(?:#(工作|生活|灵感)#|【(工作|生活|灵感)】|(工作|生活|灵感)(?=\s|[：:]))[：:]?\s*/);
+      const label=match?.[2]||match?.[3]||match?.[4];
+      const kind=label&&(tag===label||match?.[2]||match?.[3]||match?.[0].match(/[：:]/))?label:'未分类';
+      return {id:node(p),raw,kind,time:kind!=='未分类'?match?.[1]||'':'',text:kind!=='未分类'?raw.slice(match![0].length):raw};
+    }).filter(n=>n.text&&n.raw.replace(/\s/g,'')!=='工作·生活·灵感');
+  const notes=lines.map(n=>n.raw);
   const memory=prompts.findIndex(p=>readable(p)==='想记住的一个瞬间');
   const moment=memory>=0&&prompts[memory+1]?readable(prompts[memory+1]):'';
-  return {focus,timeline,tasks,plan,notes,moment};
+  return {focus,timeline,tasks,plan,notes,lines,moment};
 }
 export type Outline=Pick<ReturnType<typeof analyze>,'tasks'|'plan'|'notes'|'moment'>;
 export async function readDay(id:string){

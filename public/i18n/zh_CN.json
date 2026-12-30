@@ -1,9 +1,9 @@
 {
   "openCalendar": "打开轻记日历",
-  "tabName": "轻手帐",
+  "tabName": "轻记日历",
   "placeholder": "选择笔记本...",
   "msg": {
-    "begin": "轻手帐",
+    "begin": "轻记日历",
     "notNoteBook": "获取当前笔记本失败，请手动设置",
     "refreshing": "正在刷新，请稍候",
     "weeklyPathNotSet": "错误: 没有设置周记存放路径。",

@@ -61,7 +61,7 @@ export async function setNotebookConf(notebook: NotebookId, conf: NotebookConf):
 }
 
 // **************************************** File Tree ****************************************
-export async function createDocWithMd(notebook: NotebookId, path: string, markdown: string): Promise<DocumentId> {
+export async function createDocWithMd(notebook: NotebookId, path: string, markdown: string, requireNew = false): Promise<DocumentId> {
   const normalizedPath = String(path || '').replace(/\\/g, '/');
   writable();
   const parts = normalizedPath.split('/').map(part => part.trim()).filter(Boolean);
@@ -83,6 +83,7 @@ export async function createDocWithMd(notebook: NotebookId, path: string, markdo
     });
     if (!Array.isArray(existing) || existing.length > 1) throw Error('周期笔记路径不唯一或索引不可用');
     if (existing[0]?.id) {
+      if (requireNew && index === parts.length - 1) throw Error('目标文档已存在，请刷新后确认追加');
       parentID = existing[0].id;
       continue;
     }
